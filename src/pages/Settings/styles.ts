@@ -44,6 +44,16 @@ export const Content = styled.div`
     small {
         text-align: end;
     }
+
+    section > ul {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+
+        img {
+            height: 80px;
+        }
+    }
 `;
 
 export const Buttons = styled.div`
