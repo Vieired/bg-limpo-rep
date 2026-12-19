@@ -21,11 +21,11 @@ export interface FirestoreDocument {
 }
 
 // Resposta quando lista documentos
-export interface FirestoreListResponse {
+export interface FirestoreListResponse { // tipagem para retorno de lista
   documents: FirestoreDocument[];
 }
 
-export interface FirestoreListResponseV2 {
+export interface FirestoreListResponseV2 { // tipagem para retorno de um único documento
   document: FirestoreDocument[];
 }
 

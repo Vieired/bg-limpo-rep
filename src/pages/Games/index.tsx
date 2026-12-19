@@ -15,10 +15,12 @@ import { gameService } from "@/shared/services/gameService.ts";
 import { settingsService } from "@/shared/services/settingsService.ts";
 import { firebaseConfig } from "@/shared/firebase/config.ts";
 import { Container, Content, Loading, Toolbar, TopScrollingControl } from "./styles";
+import { useCleaningMethods } from "@/contexts/cleaningMethodsContext.tsx";
 
 const Games: React.FC = () => {
 
     const navigate = useNavigate();
+    const { fetchCleaningMethods } = useCleaningMethods();
     
     const [modalOpen, setModalOpen] = useState<boolean>(false);
     const [modalCleaningOpen, setModalCleaningOpen] = useState<boolean>(false);
@@ -118,6 +120,8 @@ const Games: React.FC = () => {
     useEffect(() => refreshGames(), [refreshGames]);
 
     useEffect(() => getSettings(), [getSettings]);
+
+    useEffect(() => fetchCleaningMethods(), [fetchCleaningMethods]);
 
     useEffect(() => {
         const handleScroll = () => {

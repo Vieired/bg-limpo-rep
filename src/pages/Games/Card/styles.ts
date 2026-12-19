@@ -116,6 +116,7 @@ export const Container = styled.li<Prop>`
             align-self: center;
             width: 100px;
             background: radial-gradient(transparent, #00000038);
+            gap: 4px;
 
             > img {
                 width: 100px;
@@ -124,6 +125,21 @@ export const Container = styled.li<Prop>`
                 min-height: 100px;
                 object-fit: contain;
                 object-position: center;
+            }
+
+            > ul {
+                display: flex;
+                margin: 0;
+                gap: 6px;
+                
+                > li > img {
+                    width: 20px;
+                    max-width: inherit;
+                    max-height: 20px;
+                    min-height: 20px;
+                    object-fit: contain;
+                    object-position: center;
+                }
             }
         }
     }

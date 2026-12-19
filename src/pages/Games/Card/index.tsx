@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { MdCleaningServices } from "react-icons/md";
 import { FaPen, FaTrash } from "react-icons/fa";
 import { toast } from "react-toastify";
+import Skeleton from "react-loading-skeleton";
 import {
     getDateByDaysIncrement,
     getDiffDays,
@@ -9,6 +10,7 @@ import {
 } from "@/shared/helpers/dates";
 import type { Game } from "@/shared/models/Games";
 import { gameService } from "@/shared/services/gameService";
+import { useCleaningMethods } from "@/contexts/cleaningMethodsContext";
 import { Container, CardSpinner } from "./styles";
 
 interface ICard {
@@ -31,6 +33,8 @@ const Card: React.FC<ICard> = ({
     refreshList,
 }) => {
     
+    const { isLoading, cleaningMethods } = useCleaningMethods();
+
     const today: string = new Date().toISOString().split("T")[0];
     const [ isEraseLoading, setIsEraseLoading ] = useState<boolean>(false);
 
@@ -94,6 +98,42 @@ const Card: React.FC<ICard> = ({
                     src={game?.photoUrl || randomImage}
                     alt={game?.name || "Imagem do jogo"}
                 />
+                {!isLoading && 
+                    !!cleaningMethods &&
+                    cleaningMethods?.length > 0 &&
+                    !!game?.cleaning_methods &&
+                    game.cleaning_methods?.length > 0
+                ? (
+                    <ul>
+                        {game.cleaning_methods.slice(0, 4).map(cleaningMethodEnum => {
+                            const cleaningMethod = cleaningMethods.find(x => x.enum === cleaningMethodEnum);
+                            if (!cleaningMethod) return null;
+                            const { name, photo, description } = cleaningMethod;
+                            return (
+                                photo && (
+                                    <li key={name} title={name || ""}>
+                                        {<img src={photo} alt={description ||  "Imagem sem descrição"} />}
+                                    </li>
+                                )
+                            )
+                        })}
+                        {game.cleaning_methods?.length > 3 && (
+                            <span
+                                style={{width: 20, height: 20, alignContent: "center"}}
+                                title="E mais..."
+                            >...</span>
+                        )}
+                    </ul>
+                ) : (
+                    <div title="Métodos de limpeza">
+                        <Skeleton
+                            width={100}
+                            height={20}
+                            baseColor="#00000017"
+                            highlightColor="#00000047"
+                        />
+                    </div>
+                )}
             </span>
             <span>
                 <h3>
