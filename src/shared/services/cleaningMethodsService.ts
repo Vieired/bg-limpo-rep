@@ -10,7 +10,7 @@ export const cleaningMethodsService = {
 
   fetchCleaningMethods: async (): Promise<FirestoreDocument[]> => {
 
-    const res = await httpFetch(`${url}`);
+    const res = await httpFetch(url);
     
     if (!res?.ok) {
       throw new Error(`Erro ao buscar métodos de limpeza: ${res.statusText}`);
