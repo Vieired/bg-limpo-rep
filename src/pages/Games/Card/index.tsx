@@ -103,28 +103,32 @@ const Card: React.FC<ICard> = ({
                     cleaningMethods?.length > 0 &&
                     !!game?.cleaning_methods &&
                     game.cleaning_methods?.length > 0
-                ? (
+                && (
                     <ul>
-                        {game.cleaning_methods.slice(0, 4).map(cleaningMethodEnum => {
-                            const cleaningMethod = cleaningMethods.find(x => x.enum === cleaningMethodEnum);
-                            if (!cleaningMethod) return null;
-                            const { name, photo, description } = cleaningMethod;
-                            return (
-                                photo && (
-                                    <li key={name} title={name || ""}>
-                                        {<img src={photo} alt={description ||  "Imagem sem descrição"} />}
-                                    </li>
+                        {game.cleaning_methods
+                            .slice(0, game.cleaning_methods.length <= 4 ? 4 : 3)
+                            .map(cleaningMethodEnum => {
+                                const cleaningMethod = cleaningMethods.find(x => x.enum === cleaningMethodEnum);
+                                if (!cleaningMethod) return null;
+                                const { name, photo, description } = cleaningMethod;
+                                return (
+                                    photo && (
+                                        <li key={name} title={name || ""}>
+                                            {<img src={photo} alt={description ||  "Imagem sem descrição"} />}
+                                        </li>
+                                    )
                                 )
-                            )
-                        })}
-                        {game.cleaning_methods?.length > 3 && (
-                            <span
+                            })
+                        }
+                        {game.cleaning_methods?.length > 4 && (
+                            <li
                                 style={{width: 20, height: 20, alignContent: "center"}}
                                 title="E mais..."
-                            >...</span>
+                            >...</li>
                         )}
                     </ul>
-                ) : (
+                )}
+                {isLoading && (
                     <div title="Métodos de limpeza">
                         <Skeleton
                             width={100}
