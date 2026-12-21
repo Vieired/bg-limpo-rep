@@ -100,7 +100,22 @@ const InputSelectMulti: React.FC<InputSelectMultiProps> = ({
               borderColor: errorText ? 'red !important' : '#000',
               minHeight: '46px',
               width: '100%',
-          })
+          }),
+          menu: (base) => ({
+            ...base,
+            width: '100%',
+          }),
+          menuList: (base) => ({
+            ...base,
+            width: '100%',
+            overflowX: 'hidden',
+          }),
+          option: (base) => ({
+            ...base,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }),
         }}
         onChange={onChange}
         onBlur={onBlur}
