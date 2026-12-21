@@ -24,12 +24,15 @@ interface InputSelectMultiProps {
   success?: boolean;
   disabled?: boolean;
   searchable?: boolean;
+  classWrapper?: string;
   className?: string;
   label?: string;
   name?: string;
   id?: string;
   placeholder?: string;
   disableSuccesBorderColor?: boolean;
+  menuPortalTarget?: HTMLElement;
+  menuShouldBlockScroll?: boolean;
   errorText?: string;
   fit?: boolean;
   // onChange?: (selecteds: Dropdown[]) => void;
@@ -51,12 +54,15 @@ const InputSelectMulti: React.FC<InputSelectMultiProps> = ({
   name,
   id,
   placeholder,
+  classWrapper = "",
+  className,
+  menuShouldBlockScroll = false,
+  menuPortalTarget = document.body,
   errorText,
+  fit,
   onChange,
   onBlur,
   onFocus,
-  className,
-  fit,
 }) => {
   
   const DropdownIndicator = (props: any) => {
@@ -68,7 +74,7 @@ const InputSelectMulti: React.FC<InputSelectMultiProps> = ({
   };
 
   return (
-    <Container>
+    <Container className={classWrapper}>
       {label && (
         <label
           htmlFor={id || name}
@@ -101,7 +107,8 @@ const InputSelectMulti: React.FC<InputSelectMultiProps> = ({
         onFocus={onFocus}
         isDisabled={disabled}
         isSearchable={searchable}
-        menuPortalTarget={document.body}
+        menuPortalTarget={menuPortalTarget} // ex. menuPortalTarget={document.querySelector('#hookform') as HTMLElement}
+        menuShouldBlockScroll={menuShouldBlockScroll}
         placeholder={placeholder ?? 'Select'}
         className={className}
         components={{ DropdownIndicator }}
