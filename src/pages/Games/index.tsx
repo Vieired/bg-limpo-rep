@@ -33,6 +33,9 @@ const Games: React.FC = () => {
     const [ showOnlyActiveGamesFilterToggle, setShowOnlyActiveGamesFilterToggle ] = useState<boolean>(true);
     const [ gamesLoading, setGamesLoading ] = useState<boolean>(true);
     const [ verticalHeight, setVerticalHeight ] = useState<number>(0);
+    const [ width, setWidth ] = useState<number>(() =>
+        typeof window !== "undefined" ? window.innerWidth : 0
+    );
 
     const approximatelyMonthsLabel = useMemo((): string => {
 
@@ -133,6 +136,17 @@ const Games: React.FC = () => {
         };
     }, []);
 
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+
+        const handleResize = () => setWidth(window.innerWidth);
+
+        handleResize();
+        window.addEventListener("resize", handleResize);
+
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
     return (
         <Container>
             <Content>
@@ -208,6 +222,7 @@ const Games: React.FC = () => {
                                         game={game}
                                         activeEdition={activeEdition}
                                         limitInDays={cleaningFrequency}
+                                        screenWidth={width}
                                         setGameEditing={setGameEditing}
                                         toggleModalCleaning={toggleModalCleaning}
                                         toggleModal={toggleModalAddOrEdit}

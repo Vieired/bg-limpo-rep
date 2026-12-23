@@ -17,6 +17,7 @@ interface ICard {
     game: Game;
     activeEdition: boolean;
     limitInDays: number;
+    screenWidth: number;
     setGameEditing: (game: Game) => void;
     toggleModalCleaning: () => void;
     toggleModal: () => void;
@@ -27,6 +28,7 @@ const Card: React.FC<ICard> = ({
     game,
     activeEdition,
     limitInDays,
+    screenWidth,
     setGameEditing,
     toggleModalCleaning,
     toggleModal,
@@ -94,15 +96,18 @@ const Card: React.FC<ICard> = ({
             $active={game?.isActive}
         >
             <span>
-                <img
-                    src={game?.photoUrl || randomImage}
-                    alt={game?.name || "Imagem do jogo"}
-                />
+                <span>
+                    <img
+                        src={game?.photoUrl || randomImage}
+                        alt={game?.name || "Imagem do jogo"}
+                    />
+                </span>
                 {!isLoading && 
                     !!cleaningMethods &&
                     cleaningMethods?.length > 0 &&
                     !!game?.cleaning_methods &&
-                    game.cleaning_methods?.length > 0
+                    game.cleaning_methods?.length > 0 &&
+                    cleaningMethods.filter(x => game.cleaning_methods?.some(y => x.enum === y)).some(k => !!k?.photo) // se pelo menos um tem foto
                 && (
                     <ul>
                         {game.cleaning_methods
@@ -131,8 +136,8 @@ const Card: React.FC<ICard> = ({
                 {isLoading && (
                     <div title="Métodos de limpeza">
                         <Skeleton
-                            width={100}
-                            height={20}
+                            width={screenWidth > 768 ? 20 : 100}
+                            height={screenWidth > 768 ? 100 : 20}
                             baseColor="#00000017"
                             highlightColor="#00000047"
                         />

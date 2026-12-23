@@ -113,24 +113,40 @@ export const Container = styled.li<Prop>`
         }
 
         &:first-of-type {
+            display: flex;
+            flex-direction: column;
             align-self: center;
-            width: 100px;
-            background: radial-gradient(transparent, #00000038);
             gap: 4px;
 
-            > img {
+            @media (min-width: 768px) {
+                flex-direction: row;
+            }
+
+            > span {
+                align-self: center;
                 width: 100px;
-                max-width: inherit;
-                max-height: 100px;
-                min-height: 100px;
-                object-fit: contain;
-                object-position: center;
+                background: radial-gradient(transparent, #00000038);
+
+                > img {
+                    width: 100px;
+                    max-width: inherit;
+                    max-height: 100px;
+                    min-height: 100px;
+                    object-fit: contain;
+                    object-position: center;
+                }
+
             }
 
             > ul {
                 display: flex;
                 margin: 0;
+                background: radial-gradient(transparent, #00000038);
                 gap: 6px;
+
+                @media (min-width: 768px) {
+                    flex-direction: column;
+                }
                 
                 > li > img {
                     width: 20px;
