@@ -115,11 +115,11 @@ const Card: React.FC<ICard> = ({
                             .map(cleaningMethodEnum => {
                                 const cleaningMethod = cleaningMethods.find(x => x.enum === cleaningMethodEnum);
                                 if (!cleaningMethod) return null;
-                                const { name, photo, description } = cleaningMethod;
+                                const { name, photo } = cleaningMethod;
                                 return (
                                     photo && (
                                         <li key={name} title={name || ""}>
-                                            {<img src={photo} alt={description ||  "Imagem sem descrição"} />}
+                                            {<img src={photo} alt={name ||  "Imagem sem descrição"} />}
                                         </li>
                                     )
                                 )

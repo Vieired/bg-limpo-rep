@@ -115,6 +115,17 @@ export const CleaningMethods = styled.div`
 
     > li {
       list-style: inside;
+      display: flex;
+      gap: 8px;
+
+      > img {
+        width: 70px;
+        max-width: inherit;
+        max-height: 70px;
+        min-height: 70px;
+        object-fit: contain;
+        object-position: center;
+      }
     }
   }
 `;
